@@ -1,16 +1,20 @@
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { FileSearch, FolderOpen, LayoutDashboard, PenLine, Upload } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Button, EmptyState } from '@/components/ui'
+import { useAuth } from '@/features/auth/AuthContext'
+import { greeting } from '@/lib/format'
 
 // Páginas provisórias do esqueleto de rotas (bloco M0).
 // Cada uma é substituída pela página real no bloco indicado.
 
 export function DashboardPage() {
+  const { user } = useAuth()
+  const firstName = user?.name.split(' ')[0]
   return (
     <>
       <PageHeader
-        title="Painel"
+        title={firstName ? `${greeting()}, ${firstName}` : 'Painel'}
         description="Despesas do mês, por categoria e documentos recentes."
       />
       <EmptyState
@@ -28,11 +32,17 @@ export function DashboardPage() {
 }
 
 export function DocumentsPage() {
+  const [params] = useSearchParams()
+  const q = params.get('q')
   return (
     <>
       <PageHeader
         title="Documentos"
-        description="Arquivo com pesquisa por tipo, entidade, data e categoria."
+        description={
+          q
+            ? `Resultados para «${q}»`
+            : 'Arquivo com pesquisa por tipo, entidade, data e categoria.'
+        }
       />
       <EmptyState
         icon={FolderOpen}

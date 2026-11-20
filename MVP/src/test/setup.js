@@ -4,4 +4,6 @@ import { afterEach } from 'vitest'
 
 afterEach(() => {
   cleanup()
+  // A API simulada guarda sessão e documentos no localStorage
+  window.localStorage.clear()
 })
