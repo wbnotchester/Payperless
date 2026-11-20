@@ -1,6 +1,8 @@
 import { Navigate } from 'react-router'
 import { AppLayout } from './layouts/AppLayout'
 import { MarketingLayout } from './layouts/MarketingLayout'
+import { RootLayout } from './layouts/RootLayout'
+import { RequireAuth } from '@/features/auth/RequireAuth'
 import { LandingPage } from '@/pages/landing/LandingPage'
 import { LoginPage } from '@/pages/auth/LoginPage'
 import {
@@ -19,6 +21,7 @@ import { UiShowcasePage } from '@/pages/dev/UiShowcasePage'
  */
 export const routes = [
   {
+    element: <RootLayout />,
     errorElement: <RouteErrorPage />,
     children: [
       {
@@ -28,7 +31,11 @@ export const routes = [
       { path: 'login', element: <LoginPage /> },
       {
         path: 'app',
-        element: <AppLayout />,
+        element: (
+          <RequireAuth>
+            <AppLayout />
+          </RequireAuth>
+        ),
         children: [
           { index: true, element: <Navigate to="dashboard" replace /> },
           { path: 'dashboard', element: <DashboardPage /> },
