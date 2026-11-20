@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens do Payperless.
+ * Origem: mockups do Google Stitch (tema Material 3), cores amostradas píxel a píxel.
+ * Ver analise/ANALISE_MVP_30.md §6 e analise/relatorios/04_design_system.md.
+ */
+@theme {
+  /* Marca e ações */
+  --color-primary: #006194;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #007bb9;
+  --color-primary-fixed-dim: #93ccff;
+
+  /* Estado positivo (unificado app + landing) */
+  --color-tertiary: #00685f;
+  --color-tertiary-container: #d0f4f8;
+  --color-success: #00685f;
+
+  /* Erro */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  /* Superfícies (neutros azulados da app) */
+  --color-surface: #f8f9ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container: #e5eeff;
+  --color-surface-container-high: #dce9ff;
+  --color-surface-container-highest: #d3e4fe;
+
+  /* Texto e contornos */
+  --color-on-surface: #0b1c30;
+  --color-on-surface-variant: #3f4850;
+  --color-outline: #707881;
+  --color-outline-variant: #bfc7d2;
+
+  /* Landing (usa também a paleta zinc nativa do Tailwind) */
+  --color-section-alt: #fcfcfc;
+
+  /* Tipografia (self-hosted via @fontsource, sem CDN de terceiros) */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Sombras */
+  --shadow-card: 0 1px 3px rgb(11 28 48 / 0.05);
+  --shadow-elevated: 0 12px 32px -8px rgb(0 97 148 / 0.12);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface font-sans text-on-surface antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary-fixed-dim/60;
+  }
+}
+
+@layer utilities {
+  /* Eyebrow em maiúsculas mono ("VALUE PROPOSITION", labels de KPI) */
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold tracking-[0.15em] uppercase;
+  }
+}
