@@ -1,0 +1,55 @@
+.hero {
+  padding: 56px 0 72px;
+  overflow: hidden;
+}
+
+.hero__inner {
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero__title {
+  font-size: clamp(2.25rem, 5.4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
+}
+
+.hero__title-accent {
+  color: var(--brand);
+}
+
+.hero__lead {
+  margin-top: 24px;
+  font-size: 1.125rem;
+  color: var(--ink-muted);
+  max-width: 34rem;
+}
+
+.hero__actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__audience {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  max-width: 34rem;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 88px 0 112px;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 64px;
+  }
+}
