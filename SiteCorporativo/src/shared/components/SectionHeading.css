@@ -1,0 +1,33 @@
+.section-heading {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.section-heading--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-heading__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent-1);
+  margin-bottom: 12px;
+}
+
+.section-heading__title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.section-heading__text {
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 1024px) {
+  .section-heading {
+    margin-bottom: 64px;
+  }
+}

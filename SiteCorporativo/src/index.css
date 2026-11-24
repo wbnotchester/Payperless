@@ -1,0 +1,141 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORT — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+/* ------------------------------------------------------------------
+   Tema global — paleta do logótipo
+   ------------------------------------------------------------------ */
+:root {
+  --ink: #111c29;
+  --ink-soft: #3b4757;
+  --ink-muted: #5b6778;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --brand: #0054c5;
+  --brand-hover: #0149ab;
+  --brand-deep: #003b93;
+  --accent-1: #006fda;
+  --accent-2: #0080e8;
+  --accent-3: #0198f9;
+  --line: #c2cde3;
+  --line-soft: #dde4f1;
+  --brand-tint: #e6eefa;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(17, 28, 41, 0.06);
+  --shadow: 0 12px 32px -12px rgba(17, 28, 41, 0.18);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-3);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 32px;
+  }
+}
+
+.section {
+  padding: 72px 0;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 112px 0;
+  }
+}
+
+.section--white {
+  background: var(--surface);
+}
+
+.text-link {
+  color: var(--brand);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 150ms var(--ease-out);
+}
+
+.text-link:hover {
+  color: var(--brand-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

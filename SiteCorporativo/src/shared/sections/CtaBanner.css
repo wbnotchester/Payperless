@@ -1,0 +1,50 @@
+.cta {
+  padding: 24px 0 72px;
+}
+
+.cta__panel {
+  display: grid;
+  gap: 32px;
+  padding: 40px 28px;
+  border-radius: 24px;
+  /* Único gradiente do site: discreto, entre os dois azuis do logótipo */
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  color: #ffffff;
+}
+
+.cta__title {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 3.4vw, 2.625rem);
+  max-width: 18ch;
+}
+
+.cta__text {
+  margin-top: 16px;
+  color: #d6e6fb;
+  font-size: 1.0625rem;
+  max-width: 34rem;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .cta {
+    padding: 32px 0 112px;
+  }
+
+  .cta__panel {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: 64px;
+    gap: 48px;
+  }
+
+  .cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

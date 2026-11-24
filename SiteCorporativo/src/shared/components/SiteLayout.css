@@ -1,0 +1,10 @@
+.site {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.site__main {
+  flex: 1;
+}

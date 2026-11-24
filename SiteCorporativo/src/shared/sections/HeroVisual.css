@@ -1,0 +1,224 @@
+.hv {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+}
+
+.hv__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--accent-1);
+  background: var(--bg);
+}
+
+.hv__search-text {
+  color: var(--ink);
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hv__search-count {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.hv__stage {
+  margin-top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+/* Documento */
+.hv__doc {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 20px;
+  background: #fbfcfe;
+}
+
+.hv__doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.hv__doc-type {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.hv__doc-num {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.hv__doc-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--brand-tint);
+}
+
+.hv__lines {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.hv__lines span,
+.hv__row span {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line-soft);
+}
+
+.hv__table {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 12px;
+}
+
+.hv__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hv__row .hv__row-val {
+  width: 18%;
+}
+
+.hv__total {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+}
+
+/* Feixe de leitura OCR — movimento contínuo, linear */
+.hv__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56px;
+  background: linear-gradient(180deg, rgba(1, 152, 249, 0) 0%, rgba(1, 152, 249, 0.14) 100%);
+  border-bottom: 2px solid var(--accent-3);
+  animation: hv-scan 3.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes hv-scan {
+  0% {
+    transform: translateY(-56px);
+  }
+  100% {
+    transform: translateY(300px);
+  }
+}
+
+/* Painel de dados extraídos */
+.hv__panel {
+  border-radius: 12px;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hv__panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #9fd4fd;
+}
+
+.hv__fields {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.hv__fields div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(194, 205, 227, 0.16);
+}
+
+.hv__fields dt {
+  font-size: 0.8125rem;
+  color: #a9b6cc;
+}
+
+.hv__fields dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.hv__category {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hv__chip {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand);
+  white-space: nowrap;
+}
+
+.hv__ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: #9fd4fd;
+  white-space: nowrap;
+}
+
+@media (min-width: 560px) {
+  .hv {
+    padding: 24px;
+  }
+
+  .hv__stage {
+    grid-template-columns: 1fr 1fr;
+  }
+}
