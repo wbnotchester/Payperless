@@ -7,6 +7,11 @@ export const COMPANY = {
   hours: 'Segunda a sexta, 9h00 – 18h00',
 }
 
+export const PRIVACY_POLICY = {
+  lastUpdated: '27/11/2026',
+  effectiveDate: '27/11/2026',
+}
+
 export const NAV_LINKS = [
   { label: 'Início', to: '/' },
   { label: 'Sobre Nós', to: '/sobre-nos' },
