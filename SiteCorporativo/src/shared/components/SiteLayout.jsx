@@ -5,8 +5,6 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import './SiteLayout.css'
 
-// Estrutura comum a todas as páginas: cabeçalho, conteúdo e rodapé.
-// Quando a página é aberta sozinha (fora do router principal), cria o seu próprio router.
 export default function SiteLayout({ path = '/', children }) {
   const inRouter = useInRouterContext()
   const page = (

@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 import { COMPANY } from '../data/site.js'
 import './Logo.css'
 
-// Logótipo: símbolo de documentos sobrepostos + nome da empresa.
 export default function Logo({ inverted = false, onClick }) {
   return (
     <Link to="/" className={`logo${inverted ? ' logo--inverted' : ''}`} onClick={onClick} aria-label={`${COMPANY.name} — Início`}>

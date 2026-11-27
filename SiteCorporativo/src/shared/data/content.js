@@ -1,5 +1,3 @@
-// Conteúdos do website (textos, funcionalidades, notícias demonstrativas).
-
 export const PROBLEMS = [
   {
     icon: 'files',

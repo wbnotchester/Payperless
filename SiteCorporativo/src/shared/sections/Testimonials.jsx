@@ -9,16 +9,10 @@ export default function Testimonials() {
   return (
     <section className="section section--white testimonials" id="testemunhos">
       <div className="container">
-        <SectionHeading
-          label="Testemunhos"
-          title="O que esperamos ouvir de quem a utilizar."
-          text="Estes testemunhos são exemplos demonstrativos, escritos para ilustrar as necessidades de cada perfil. Não correspondem a clientes reais."
-        />
+        <SectionHeading label="Testemunhos" title="O que esperamos ouvir de quem a utilizar." text="Estes testemunhos são exemplos demonstrativos, escritos para ilustrar as necessidades de cada perfil. Não correspondem a clientes reais." />
 
         <p className="testimonials__notice">
-          <Info size={16} />
-          Exemplos ilustrativos · conteúdo demonstrativo
-        </p>
+          <Info size={16} /> Exemplos ilustrativos · conteúdo demonstrativo </p>
 
         <ul className="testimonials__grid">
           {TESTIMONIALS.map((item) => (
