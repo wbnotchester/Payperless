@@ -2,7 +2,6 @@ import React from 'react'
 
 import './SectionHeading.css'
 
-// Cabeçalho de secção reutilizável: etiqueta opcional, título e descrição.
 export default function SectionHeading({ label, title, text, align = 'left', as = 'h2', children }) {
   const Tag = as
   return (

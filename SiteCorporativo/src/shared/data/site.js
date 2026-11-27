@@ -1,12 +1,9 @@
-// Informação institucional e navegação do website.
-// Altere aqui o nome da empresa e os contactos para atualizar todo o site.
-
 export const COMPANY = {
-  name: 'Arquiva',
+  name: 'Paperless',
   tagline: 'Gestão inteligente de documentos',
-  email: 'geral@arquiva.pt',
-  phone: '+351 210 000 000',
-  address: 'Lisboa, Portugal',
+  email: 'geral@paperless.pt',
+  phone: '+351 210 xxx xxx',
+  address: 'Av. das Forças Armadas, 1649-026 Lisboa, Portugal',
   hours: 'Segunda a sexta, 9h00 – 18h00',
 }
 

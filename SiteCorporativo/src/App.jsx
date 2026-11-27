@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 
 import SiteLayout from './shared/components/SiteLayout.jsx'
 import SectionHeading from './shared/components/SectionHeading.jsx'
+import PrivacyPage from './shared/sections/PrivacyPage.jsx'
 import Hero from './shared/sections/Hero.jsx'
 import Problem from './shared/sections/Problem.jsx'
 import About from './shared/sections/About.jsx'
@@ -86,11 +87,7 @@ function ArticlePage() {
         <div className="container" style={{ maxWidth: '800px' }}>
           <SectionHeading label={article.category} title={article.title} text={article.excerpt} />
           {article.image && (
-            <img
-              src={article.image}
-              alt=""
-              style={{ width: '100%', borderRadius: 'var(--radius-lg)', marginTop: '32px' }}
-            />
+            <img src={article.image} alt="" style={{ width: '100%', borderRadius: 'var(--radius-lg)', marginTop: '32px' }}/>
           )}
         </div>
       </article>
@@ -102,22 +99,6 @@ function ContactPage() {
   return (
     <SiteLayout path="/contactos">
       <ContactSection />
-    </SiteLayout>
-  )
-}
-
-function PrivacyPage() {
-  return (
-    <SiteLayout path="/privacidade">
-      <section className="section section--white">
-        <div className="container" style={{ maxWidth: '800px' }}>
-          <SectionHeading
-            label="Legal"
-            title="Politica de Privacidade"
-            text="Esta pagina descreve a utilizacao e protecao dos dados recolhidos pelo website."
-          />
-        </div>
-      </section>
     </SiteLayout>
   )
 }
