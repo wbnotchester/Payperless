@@ -296,6 +296,37 @@ describe('extração simulada (RF07–RF12)', () => {
   })
 })
 
+describe('painel (RF19)', () => {
+  beforeEach(async () => {
+    await api.auth.login(ANA.email, DEMO_PASSWORD)
+  })
+
+  it('resume só os documentos confirmados da conta autenticada', async () => {
+    const luz = await api.documents.upload(pdf('fatura-luz-2026-11.pdf'))
+    await api.documents.confirm(luz.id)
+    await api.documents.upload(pdf('recibo-renda-2026-11.pdf')) // fica por rever
+
+    const summary = await api.dashboard.summary({ month: '2026-11' })
+    expect(summary.totalCents).toBe(6842)
+    expect(summary.byCategory).toEqual([{ category: 'utilities', totalCents: 6842, count: 1 }])
+    expect(summary.counts).toEqual({ confirmed: 1, needs_review: 1, processing: 0, failed: 0 })
+    expect(summary.recent.map((d) => d.id)).toEqual([luz.id])
+    expect(summary.recent[0]).not.toHaveProperty('_simulation')
+
+    // outra conta não vê nada
+    await api.auth.logout()
+    await api.auth.login(BRUNO.email, DEMO_PASSWORD)
+    const other = await api.dashboard.summary({ month: '2026-11' })
+    expect(other.totalCents).toBe(0)
+    expect(other.counts.confirmed).toBe(0)
+  })
+
+  it('valida o mês', async () => {
+    await expectApiError(api.dashboard.summary({ month: '2026-13' }), 400, 'validation_error')
+    await expectApiError(api.dashboard.summary({}), 400, 'validation_error')
+  })
+})
+
 describe('rede simulada', () => {
   it('falha com 503 quando failRate = 1', async () => {
     const failing = createMockApi({

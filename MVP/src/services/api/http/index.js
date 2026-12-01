@@ -86,5 +86,8 @@ export function createHttpApi({ baseUrl = '/api', fetchImpl = (...args) => fetch
       confirm: (id) => request('POST', `/documents/${encodeURIComponent(id)}/confirm`),
       getFile: (id) => request('GET', `/documents/${encodeURIComponent(id)}/file`, { raw: true }),
     },
+    dashboard: {
+      summary: ({ month }) => request('GET', '/dashboard', { query: { month } }),
+    },
   }
 }

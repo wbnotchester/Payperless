@@ -87,6 +87,22 @@
  */
 
 /**
+ * Resumo do painel (GET /api/dashboard?month=AAAA-MM). Só conta documentos `confirmed`,
+ * pelo mês da data do documento. Ver features/dashboard/selectors.js.
+ * @typedef {object} DashboardSummary
+ * @property {string} month                 "AAAA-MM"
+ * @property {number} totalCents            despesas confirmadas do mês (RS01)
+ * @property {number} documentCount         documentos que entram no total do mês
+ * @property {string} previousMonth
+ * @property {number} previousTotalCents
+ * @property {{ category: Category | null, totalCents: number, count: number }[]} byCategory  maior primeiro
+ * @property {{ month: string, totalCents: number, count: number }[]} monthly  6 meses até `month`
+ * @property {{ confirmed: number, needs_review: number, processing: number, failed: number }} counts  todos os meses
+ * @property {number} incomplete            confirmados sem data ou valor (não entram nos totais)
+ * @property {PaperDocument[]} recent       5 últimos confirmados
+ */
+
+/**
  * Interface que as implementações mock e http cumprem.
  * @typedef {object} PayperlessApi
  * @property {{
@@ -103,6 +119,9 @@
  *   confirm(id: string): Promise<PaperDocument>,
  *   getFile(id: string): Promise<Blob>,
  * }} documents
+ * @property {{
+ *   summary(params: { month: string }): Promise<DashboardSummary>,
+ * }} dashboard
  */
 
 // ---------------------------------------------------------------------------

@@ -35,6 +35,14 @@
   --color-outline: #707881;
   --color-outline-variant: #bfc7d2;
 
+  /* Gráficos do painel (validados com o validador de paletas, sobre o cartão branco):
+     ênfase = primary; restantes meses = azul claro do mesmo tom (2,13:1, com valores
+     sempre disponíveis no rótulo, no tooltip e na vista em tabela) */
+  --color-chart-accent: #006194;
+  --color-chart-muted: #7db8e6;
+  --color-chart-grid: #e5eeff;
+  --color-chart-axis: #bfc7d2;
+
   /* Landing (usa também a paleta zinc nativa do Tailwind) */
   --color-section-alt: #fcfcfc;
 
