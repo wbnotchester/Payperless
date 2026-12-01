@@ -51,10 +51,13 @@ export function SampleLoader({ onDone, className }) {
   }
 
   if (state.status === 'done') {
-    const { confirmed, needsReview, failed } = state.result
+    const { total, skipped, confirmed, needsReview, failed } = state.result
     return (
       <Alert tone="success" className={className}>
-        {confirmed} exemplos confirmados, {needsReview} por rever e {failed} com falha na extração.
+        {skipped === total
+          ? 'Os documentos de exemplo já estavam carregados.'
+          : `${confirmed} exemplos confirmados, ${needsReview} por rever e ${failed} com falha na extração.`}
+        {skipped > 0 && skipped < total && ` ${skipped} já existiam e não foram repetidos.`}
       </Alert>
     )
   }

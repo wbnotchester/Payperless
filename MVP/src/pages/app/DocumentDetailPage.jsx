@@ -59,7 +59,8 @@ export function DocumentDetailPage() {
     if (doc?.status !== 'processing') return
     const timer = setTimeout(reload, 1000)
     return () => clearTimeout(timer)
-  }, [doc, reload])
+    // `error` está nas dependências para voltar a tentar quando um pedido do polling falha
+  }, [doc, error, reload])
 
   const dismissFlash = () => navigate(location.pathname, { replace: true, state: null })
 

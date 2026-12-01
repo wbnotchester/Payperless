@@ -116,12 +116,13 @@ export function DocumentsPage() {
   const items = result?.items ?? []
 
   // Documentos "A processar" mudam de estado sozinhos: volta a pedir a lista até terminarem
-  const { reload: reloadList } = list
+  const { reload: reloadList, error: listError } = list
   useEffect(() => {
     if (!result?.items.some((doc) => doc.status === 'processing')) return
     const timer = setTimeout(reloadList, 1500)
     return () => clearTimeout(timer)
-  }, [result, reloadList])
+    // `listError` está nas dependências para voltar a tentar quando um pedido do polling falha
+  }, [result, listError, reloadList])
 
   return (
     <>

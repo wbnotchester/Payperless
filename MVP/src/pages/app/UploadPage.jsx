@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { CircleAlert, FileUp, Loader2, PenLine, ScanText, ShieldCheck } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
@@ -35,6 +35,14 @@ export function UploadPage() {
   const navigate = useNavigate()
   const { refresh } = useAuth()
   const [items, setItems] = useState([])
+  // Se o utilizador sair da página durante o upload, não o levamos de volta para a revisão
+  const mounted = useRef(false)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   const update = (id, changes) =>
     setItems((list) => list.map((item) => (item.id === id ? { ...item, ...changes } : item)))
@@ -62,7 +70,8 @@ export function UploadPage() {
     setItems((list) => [...batch, ...list])
     const results = await Promise.all(batch.map(uploadOne))
     // Um só ficheiro: segue diretamente para a revisão
-    if (batch.length === 1 && results[0]) navigate(`/app/documents/${results[0].id}/review`)
+    if (mounted.current && batch.length === 1 && results[0])
+      navigate(`/app/documents/${results[0].id}/review`)
   }
 
   return (

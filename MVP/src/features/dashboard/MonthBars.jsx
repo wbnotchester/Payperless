@@ -23,7 +23,8 @@ export function MonthBars({ data, selected, onSelect }) {
   const { max, ticks } = niceScale(Math.max(...data.map((d) => d.totalCents / 100)))
 
   return (
-    <div className="flex gap-2">
+    // pt-5: espaço por cima do gráfico para o valor da coluna escolhida quando chega ao máximo
+    <div className="flex gap-2 pt-5">
       {/* Eixo dos valores */}
       <div className="relative h-44 w-12 shrink-0" aria-hidden="true">
         {ticks.map((tick) => (
@@ -68,10 +69,14 @@ export function MonthBars({ data, selected, onSelect }) {
                     onPointerLeave={() => setActive(null)}
                     onFocus={() => setActive(index)}
                     onBlur={() => setActive(null)}
-                    className="group flex h-full w-full flex-col items-center justify-end rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="group relative flex h-full w-full flex-col items-center justify-end rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
+                    {/* Posicionado por cima da coluna: no fluxo, encolhia a barra perto do máximo */}
                     {isSelected && item.totalCents > 0 && (
-                      <span className="mb-1 text-[11px] font-semibold whitespace-nowrap text-on-surface">
+                      <span
+                        className="absolute left-1/2 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-on-surface"
+                        style={{ bottom: `calc(${height}% + 4px)` }}
+                      >
                         {formatCurrency(item.totalCents)}
                       </span>
                     )}
@@ -89,7 +94,15 @@ export function MonthBars({ data, selected, onSelect }) {
                   {active === index && (
                     <div
                       role="tooltip"
-                      className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 rounded-lg bg-surface-container-lowest px-3 py-2 text-left whitespace-nowrap shadow-elevated ring-1 ring-outline-variant/40"
+                      className={cn(
+                        'pointer-events-none absolute bottom-full z-10 mb-1 rounded-lg bg-surface-container-lowest px-3 py-2 text-left whitespace-nowrap shadow-elevated ring-1 ring-outline-variant/40',
+                        // nas pontas, encostado à borda para não sair do cartão no telemóvel
+                        index === 0
+                          ? 'left-0'
+                          : index === data.length - 1
+                            ? 'right-0'
+                            : 'left-1/2 -translate-x-1/2',
+                      )}
                     >
                       <p className="text-sm font-semibold text-on-surface">
                         {formatCurrency(item.totalCents)}
