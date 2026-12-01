@@ -222,6 +222,27 @@ describe('arquivo e pesquisa (RF17, RF18)', () => {
     expect(titles()).toEqual(['Nuvem Clara Software, Lda.'])
   })
 
+  it('no telemóvel, "Filtros" mostra e esconde os filtros avançados e conta os ativos', async () => {
+    await seed()
+    renderAt('/app/documents')
+    const toggle = await screen.findByRole('button', { name: 'Filtros' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'))
+    expect(panel).toContainElement(screen.getByLabelText('Categoria'))
+    expect(panel).not.toContainElement(screen.getByLabelText('Pesquisar'))
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await user().selectOptions(screen.getByLabelText('Categoria'), 'software')
+    expect(await screen.findByRole('button', { name: 'Filtros (1)' })).toBeInTheDocument()
+  })
+
+  it('uma ligação com filtros avançados abre-os logo', async () => {
+    await seed()
+    renderAt('/app/documents?category=software&status=confirmed')
+    const toggle = await screen.findByRole('button', { name: 'Filtros (2)' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  })
+
   it('sem resultados mostra um estado vazio e permite limpar os filtros', async () => {
     await seed()
     const { router } = renderAt('/app/documents?q=inexistente')

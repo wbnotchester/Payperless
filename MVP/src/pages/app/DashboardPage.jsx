@@ -199,7 +199,7 @@ function Kpis({ summary }) {
         {counts.needs_review > 0 ? (
           <Link
             to="/app/documents?status=needs_review"
-            className="inline-flex items-center gap-1 self-start text-xs font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1 self-start rounded-sm text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             Rever agora
             <ArrowRight className="size-3.5" aria-hidden="true" />
@@ -210,7 +210,7 @@ function Kpis({ summary }) {
         {counts.failed > 0 && (
           <Link
             to="/app/documents?status=failed"
-            className="text-xs font-medium text-error hover:underline"
+            className="self-start rounded-sm text-xs font-medium text-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error/40"
           >
             {counts.failed} com falha na extração
           </Link>

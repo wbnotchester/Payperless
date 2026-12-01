@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { FolderOpen, Plus, Search, SearchX } from 'lucide-react'
+import { FolderOpen, Plus, Search, SearchX, SlidersHorizontal } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import {
   Button,
@@ -27,6 +27,9 @@ import { DOCUMENT_STATUS } from '@/lib/documentStatus'
 
 /** Filtros que vivem na query string (partilháveis e com "voltar atrás"). */
 const FILTER_KEYS = ['q', 'issuer', 'category', 'status', 'from', 'to']
+
+/** Filtros que no telemóvel ficam atrás do botão "Filtros", para a lista caber no 1.º ecrã. */
+const ADVANCED_KEYS = ['issuer', 'category', 'from', 'to', 'status']
 
 const TYPE_TABS = [
   { value: '', label: 'Todos' },
@@ -69,6 +72,9 @@ export function DocumentsPage() {
 
   const [q, setQ] = useDraft(filters.q ?? '')
   const [issuer, setIssuer] = useDraft(filters.issuer ?? '')
+  const advancedActive = ADVANCED_KEYS.filter((key) => filters[key]).length
+  // Uma ligação partilhada com filtros avançados abre-os, para se ver o que está a filtrar
+  const [moreFilters, setMoreFilters] = useState(() => advancedActive > 0)
 
   const listKey = JSON.stringify({ ...filters, page })
   const list = useResource(`documentos:${listKey}`, () =>
@@ -161,61 +167,73 @@ export function DocumentsPage() {
               placeholder="Entidade, tipo, categoria…"
             />
           </Field>
-          <Field label="Entidade">
-            <Input
-              value={issuer}
-              onChange={(event) => setIssuer(event.target.value)}
-              onBlur={() =>
-                issuer.trim() !== (filters.issuer ?? '') && setFilters({ issuer: issuer.trim() })
-              }
-              placeholder="Ex.: Luz Atlântica"
-            />
-          </Field>
-          <Field label="Categoria">
-            <Select
-              value={filters.category ?? ''}
-              onChange={(event) => setFilters({ category: event.target.value })}
-            >
-              <option value="">Todas</option>
-              {Object.entries(CATEGORIES).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <Field label="De" error={dateError}>
-            <Input
-              type="date"
-              value={filters.from ?? ''}
-              onChange={(event) => setFilters({ from: event.target.value })}
-            />
-          </Field>
-          <Field label="Até">
-            <Input
-              type="date"
-              value={filters.to ?? ''}
-              onChange={(event) => setFilters({ to: event.target.value })}
-            />
-          </Field>
-          <Field label="Estado">
-            <Select
-              value={filters.status ?? ''}
-              onChange={(event) => setFilters({ status: event.target.value })}
-            >
-              <option value="">Todos os estados</option>
-              {Object.entries(DOCUMENT_STATUS).map(([value, { label }]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          </Field>
+          <div id="filtros-avancados" className={cn('contents', !moreFilters && 'max-sm:hidden')}>
+            <Field label="Entidade">
+              <Input
+                value={issuer}
+                onChange={(event) => setIssuer(event.target.value)}
+                onBlur={() =>
+                  issuer.trim() !== (filters.issuer ?? '') && setFilters({ issuer: issuer.trim() })
+                }
+                placeholder="Ex.: Luz Atlântica"
+              />
+            </Field>
+            <Field label="Categoria">
+              <Select
+                value={filters.category ?? ''}
+                onChange={(event) => setFilters({ category: event.target.value })}
+              >
+                <option value="">Todas</option>
+                {Object.entries(CATEGORIES).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="De" error={dateError}>
+              <Input
+                type="date"
+                value={filters.from ?? ''}
+                onChange={(event) => setFilters({ from: event.target.value })}
+              />
+            </Field>
+            <Field label="Até">
+              <Input
+                type="date"
+                value={filters.to ?? ''}
+                onChange={(event) => setFilters({ to: event.target.value })}
+              />
+            </Field>
+            <Field label="Estado">
+              <Select
+                value={filters.status ?? ''}
+                onChange={(event) => setFilters({ status: event.target.value })}
+              >
+                <option value="">Todos</option>
+                {Object.entries(DOCUMENT_STATUS).map(([value, { label }]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          </div>
           <div className="flex flex-wrap items-end gap-2 sm:col-span-2 lg:col-span-1">
             {/* Enter num campo de texto aplica a pesquisa; o botão existe para quem não usa Enter */}
             <Button type="submit" variant="tonal">
               <Search className="size-4" aria-hidden="true" />
               Pesquisar
+            </Button>
+            <Button
+              variant="outline"
+              className="sm:hidden"
+              aria-expanded={moreFilters}
+              aria-controls="filtros-avancados"
+              onClick={() => setMoreFilters((open) => !open)}
+            >
+              <SlidersHorizontal className="size-4" aria-hidden="true" />
+              {advancedActive > 0 ? `Filtros (${advancedActive})` : 'Filtros'}
             </Button>
             {activeFilters > 0 && (
               <Button variant="ghost" onClick={clearFilters}>
