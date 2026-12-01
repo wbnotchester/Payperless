@@ -1,5 +1,6 @@
 import { ApiError, CATEGORIES, DEFAULT_PAGE_SIZE, DOCUMENT_TYPES, MAX_PAGE_SIZE } from '../contract'
 import { tokenStore as defaultTokenStore } from '../tokenStore'
+import { isMonth, summarize } from '@/features/dashboard/selectors'
 import { validateFile } from '@/lib/fileValidation'
 import { simulateExtraction, valuesFromExtraction } from './extraction'
 import { DEMO_ACCOUNTS } from './seed'
@@ -314,6 +315,21 @@ export function createMockApi({
         const blob = await files.get(doc.id)
         if (!blob) throw new ApiError(404, 'not_found', 'Ficheiro original não encontrado.')
         return blob
+      },
+    },
+
+    dashboard: {
+      async summary({ month } = {}) {
+        await network()
+        const user = currentUser()
+        if (!isMonth(month)) {
+          throw new ApiError(400, 'validation_error', 'Mês inválido (AAAA-MM).', {
+            month: 'Use o formato AAAA-MM.',
+          })
+        }
+        const own = documents().filter((d) => d.ownerId === user.id)
+        const summary = summarize(own, month)
+        return { ...summary, recent: summary.recent.map(toPublic) }
       },
     },
   }
