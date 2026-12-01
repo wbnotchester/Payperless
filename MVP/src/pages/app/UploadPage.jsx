@@ -4,6 +4,7 @@ import { CircleAlert, FileUp, Loader2, PenLine, ScanText, ShieldCheck } from 'lu
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Alert, Button, Card, CardHeader, StatusPill } from '@/components/ui'
 import { useAuth } from '@/features/auth/AuthContext'
+import { SampleLoader } from '@/features/samples/SampleLoader'
 import { Dropzone } from '@/features/upload/Dropzone'
 import { formatFileSize, validateFile } from '@/lib/fileValidation'
 import { api } from '@/services/api/client'
@@ -110,6 +111,13 @@ export function UploadPage() {
                 </li>
               ))}
             </ol>
+          </Card>
+          <Card padding="md" className="space-y-3">
+            <CardHeader
+              title="Sem documentos à mão?"
+              description="Carregue um conjunto de documentos fictícios pelo mesmo fluxo: a maioria fica confirmada, dois ficam por rever e um falha na extração."
+            />
+            <SampleLoader className="items-start" />
           </Card>
           <Card padding="md" className="flex gap-3">
             <ShieldCheck className="mt-0.5 size-5 shrink-0 text-tertiary" aria-hidden="true" />

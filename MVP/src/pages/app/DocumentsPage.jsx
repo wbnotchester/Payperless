@@ -16,6 +16,7 @@ import {
 } from '@/components/ui'
 import { ApiErrorState } from '@/features/documents/ApiErrorState'
 import { DocTypeIcon } from '@/features/documents/DocTypeIcon'
+import { SampleLoader } from '@/features/samples/SampleLoader'
 import { documentHref, documentSubtitle, documentTitle } from '@/features/documents/labels'
 import { cn } from '@/lib/cn'
 import { formatCurrency, formatDate } from '@/lib/format'
@@ -236,9 +237,17 @@ export function DocumentsPage() {
             title="Ainda não tem documentos"
             description="Carregue uma fatura, recibo ou contrato. Os dados são extraídos automaticamente."
             action={
-              <Button as={Link} to="/app/upload" size="sm">
-                Carregar documento
-              </Button>
+              <div className="flex flex-col items-center gap-3">
+                <Button as={Link} to="/app/upload" size="sm">
+                  Carregar documento
+                </Button>
+                <SampleLoader
+                  onDone={() => {
+                    list.reload()
+                    counts.reload()
+                  }}
+                />
+              </div>
             }
           />
         )}
