@@ -390,7 +390,7 @@ function ReviewForm({ doc, onSaved }) {
 
       {extraction?.text && (
         <details className="group rounded-lg bg-surface-container-low px-4 py-3">
-          <summary className="cursor-pointer text-sm font-semibold text-on-surface">
+          <summary className="cursor-pointer rounded-sm text-sm font-semibold text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2">
             Texto extraído
           </summary>
           <pre className="mt-3 font-mono text-xs whitespace-pre-wrap text-on-surface-variant">
