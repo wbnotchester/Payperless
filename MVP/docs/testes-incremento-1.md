@@ -3,7 +3,7 @@
 Formato do RF24: **cenário / esperado / observado / aprovado**.
 
 - **Automáticos:** `npm test` (Vitest + Testing Library), corridos na CI em cada PR.
-  Execução de referência: 01/12/2026, **133 testes, todos a passar**, em Node 24.
+  Execução de referência: 01/12/2026, **138 testes, todos a passar**, em Node 24.
 - **Manuais:** feitos no browser (Chrome, `npm run dev`, API simulada) a 01/12/2026 durante o
   desenvolvimento. **Têm de ser repetidos por um membro da equipa** antes de serem dados como
   aprovados para a entrega; a coluna "Aprovado" fica em branco até lá.
@@ -41,6 +41,9 @@ Formato do RF24: **cenário / esperado / observado / aprovado**.
 | T25 | RT02      | Percurso completo pela interface: login → carregar → corrigir → confirmar → arquivo → painel → outra conta | Cada passo como no guião                                                                                                                      | Como esperado | ✅       | `app/smoke.test.jsx`                                 |
 | T26 | RQ01      | Carregar os exemplos                                                                                       | Passam pela API (upload, extração, confirmação): 17 confirmados, 2 por rever, 1 falhou                                                        | Como esperado | ✅       | `pages/app/dashboard.test.jsx`                       |
 | T27 | RF18      | No telemóvel, botão «Filtros» do arquivo; ligação partilhada com filtros de categoria e estado             | Mostra e esconde os filtros avançados (`aria-expanded`) e conta os ativos; a ligação abre-os logo                                             | Como esperado | ✅       | `pages/app/documents.test.jsx`                       |
+| T28 | RF18/RF19 | Mudar de filtro ou de mês com o pedido a falhar                                                            | Mostra o erro; não mostra a lista ou o mês anteriores como se fossem atuais                                                                   | Como esperado | ✅       | `lib/useResource.test.jsx`                           |
+| T29 | RQ01      | Carregar os exemplos duas vezes                                                                            | Os 20 documentos não se repetem; o total de dezembro não muda                                                                                 | Como esperado | ✅       | `pages/app/dashboard.test.jsx`                       |
+| T30 | RQ01      | Um exemplo falha; repetir                                                                                  | Os outros terminam antes do erro; repetir carrega só o que falta                                                                              | Como esperado | ✅       | `pages/app/dashboard.test.jsx`                       |
 
 ## Manuais (a repetir pela equipa)
 
@@ -69,3 +72,12 @@ desenvolvimento deste incremento (não chegaram ao `main`):
   categoria).
 - Links «Rever agora» e «com falha na extração» do painel e «Texto extraído» da revisão com o
   contorno nativo do browser em vez do anel de foco do design system.
+
+Encontrados na revisão de código dos PR (corrigidos antes da integração):
+
+- Com a rede a falhar, mudar de filtro ou de mês mantinha a lista ou o painel anteriores, sem erro.
+- O polling da revisão parava depois de um pedido falhado (ficava em «A extrair os dados…»).
+- Os documentos de exemplo duplicavam ao carregar duas vezes ou ao repetir depois de uma falha.
+- O valor da coluna escolhida encolhia a barra perto do máximo da escala e saía do gráfico.
+- O tooltip das colunas das pontas saía do cartão no telemóvel.
+- Sair da página Carregar durante o upload levava depois o utilizador para a revisão.
