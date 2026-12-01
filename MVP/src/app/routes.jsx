@@ -5,13 +5,11 @@ import { RootLayout } from './layouts/RootLayout'
 import { RequireAuth } from '@/features/auth/RequireAuth'
 import { LandingPage } from '@/pages/landing/LandingPage'
 import { LoginPage } from '@/pages/auth/LoginPage'
-import {
-  DashboardPage,
-  DocumentDetailPage,
-  DocumentsPage,
-  ReviewPage,
-  UploadPage,
-} from '@/pages/app/placeholders'
+import { DashboardPage } from '@/pages/app/placeholders'
+import { DocumentDetailPage } from '@/pages/app/DocumentDetailPage'
+import { DocumentsPage } from '@/pages/app/DocumentsPage'
+import { ReviewPage } from '@/pages/app/ReviewPage'
+import { UploadPage } from '@/pages/app/UploadPage'
 import { NotFoundPage, RouteErrorPage } from '@/pages/NotFoundPage'
 import { UiShowcasePage } from '@/pages/dev/UiShowcasePage'
 

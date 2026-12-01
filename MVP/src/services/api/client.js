@@ -1,5 +1,6 @@
 import { createHttpApi } from './http'
 import { createMockApi } from './mock'
+import { createMemoryFileStore } from './mock/storage'
 
 // Escolhe a implementação da API: VITE_API_MODE=mock (por omissão) ou http.
 // Os ecrãs importam só `api` e não sabem qual está ativa.
@@ -25,6 +26,8 @@ export const api =
   API_MODE === 'http'
     ? createHttpApi({ baseUrl: env.VITE_API_URL || '/api' })
     : createMockApi({
+        // jsdom (testes) não tem IndexedDB: os ficheiros ficam em memória
+        ...(isTest && { files: createMemoryFileStore() }),
         latency: isTest ? [0, 0] : parseLatency(env.VITE_MOCK_LATENCY ?? '300-1200'),
         failRate: isTest ? 0 : Number(env.VITE_MOCK_FAIL_RATE) || 0,
         processingMs: isTest ? 0 : parseMs(env.VITE_MOCK_PROCESSING_MS, 2500),
