@@ -10,6 +10,11 @@ function parseLatency(value) {
   return Number.isFinite(min) && Number.isFinite(max) ? [min, max] : [0, 0]
 }
 
+function parseMs(value, fallback) {
+  const ms = Number(value)
+  return value !== undefined && value !== '' && Number.isFinite(ms) && ms >= 0 ? ms : fallback
+}
+
 const env = import.meta.env
 const isTest = env.MODE === 'test'
 
@@ -22,4 +27,5 @@ export const api =
     : createMockApi({
         latency: isTest ? [0, 0] : parseLatency(env.VITE_MOCK_LATENCY ?? '300-1200'),
         failRate: isTest ? 0 : Number(env.VITE_MOCK_FAIL_RATE) || 0,
+        processingMs: isTest ? 0 : parseMs(env.VITE_MOCK_PROCESSING_MS, 2500),
       })

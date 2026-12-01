@@ -1,13 +1,7 @@
-import {
-  ACCEPTED_MIME_TYPES,
-  ApiError,
-  CATEGORIES,
-  DEFAULT_PAGE_SIZE,
-  DOCUMENT_TYPES,
-  MAX_FILE_BYTES,
-  MAX_PAGE_SIZE,
-} from '../contract'
+import { ApiError, CATEGORIES, DEFAULT_PAGE_SIZE, DOCUMENT_TYPES, MAX_PAGE_SIZE } from '../contract'
 import { tokenStore as defaultTokenStore } from '../tokenStore'
+import { validateFile } from '@/lib/fileValidation'
+import { simulateExtraction, valuesFromExtraction } from './extraction'
 import { DEMO_ACCOUNTS } from './seed'
 import { createIdbFileStore, createLocalStorageKv } from './storage'
 
@@ -31,22 +25,6 @@ const normalize = (text) =>
     .toLowerCase()
 
 const publicUser = ({ id, name, email }) => ({ id, name, email })
-
-function notIdentified() {
-  return { value: null, status: 'not_identified' }
-}
-
-/** Extração vazia: a extração simulada por fixtures chega no bloco M2. */
-function emptyExtraction() {
-  return {
-    text: null,
-    type: notIdentified(),
-    issuer: notIdentified(),
-    date: notIdentified(),
-    amountCents: notIdentified(),
-    category: notIdentified(),
-  }
-}
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -88,6 +66,7 @@ const EDITABLE_FIELDS = ['type', 'issuer', 'date', 'amountCents', 'category']
  * @param {{ get(): string|null, set(t: string): void, clear(): void }} [options.tokens]
  * @param {[number, number]} [options.latency] atraso aleatório em ms [mín, máx]
  * @param {number} [options.failRate] probabilidade (0–1) de falha de rede simulada
+ * @param {number} [options.processingMs] quanto tempo um documento fica "A processar" (OCR simulado)
  * @param {() => Date} [options.now]
  * @returns {import('../contract').PayperlessApi}
  */
@@ -97,6 +76,7 @@ export function createMockApi({
   tokens = defaultTokenStore,
   latency = [0, 0],
   failRate = 0,
+  processingMs = 0,
   now = () => new Date(),
 } = {}) {
   async function network() {
@@ -108,8 +88,48 @@ export function createMockApi({
   }
 
   const sessions = () => kv.get(SESSIONS) ?? {}
-  const documents = () => kv.get(DOCUMENTS) ?? []
   const saveDocuments = (docs) => kv.set(DOCUMENTS, docs)
+
+  /**
+   * O OCR simulado termina `processingMs` depois do upload. Em vez de um temporizador, o estado
+   * avança na leitura seguinte: é o que o cliente vê ao fazer polling de GET /documents/:id.
+   */
+  function settle(doc, nowMs) {
+    if (doc.status !== 'processing' || !doc._simulation) return doc
+    if (nowMs < Date.parse(doc._simulation.readyAt)) return doc
+    const { failed, extraction } = doc._simulation
+    const rest = { ...doc }
+    delete rest._simulation
+    return failed
+      ? { ...rest, status: 'failed', updatedAt: doc._simulation.readyAt }
+      : {
+          ...rest,
+          status: 'needs_review',
+          extraction,
+          ...valuesFromExtraction(extraction),
+          updatedAt: doc._simulation.readyAt,
+        }
+  }
+
+  function documents() {
+    const stored = kv.get(DOCUMENTS) ?? []
+    const nowMs = now().getTime()
+    let changed = false
+    const settled = stored.map((doc) => {
+      const next = settle(doc, nowMs)
+      if (next !== doc) changed = true
+      return next
+    })
+    if (changed) saveDocuments(settled)
+    return settled
+  }
+
+  /** O que sai da "API": cópia sem os campos internos da simulação. */
+  function toPublic(doc) {
+    const copy = structuredClone(doc)
+    delete copy._simulation
+    return copy
+  }
 
   function currentUser() {
     const token = tokens.get()
@@ -132,7 +152,7 @@ export function createMockApi({
 
   function replaceDocument(updated) {
     saveDocuments(documents().map((d) => (d.id === updated.id ? updated : d)))
-    return structuredClone(updated)
+    return toPublic(updated)
   }
 
   return {
@@ -198,7 +218,7 @@ export function createMockApi({
 
         const start = (page - 1) * pageSize
         return {
-          items: structuredClone(filtered.slice(start, start + pageSize)),
+          items: filtered.slice(start, start + pageSize).map(toPublic),
           total: filtered.length,
           page,
           pageSize,
@@ -207,30 +227,26 @@ export function createMockApi({
 
       async get(id) {
         await network()
-        return structuredClone(ownDocument(id))
+        return toPublic(ownDocument(id))
       },
 
       async upload(file) {
         await network()
         const user = currentUser()
-        if (!file || !(file.type in ACCEPTED_MIME_TYPES)) {
-          throw new ApiError(
-            415,
-            'unsupported_media_type',
-            'Formato não suportado. Use PDF, JPEG ou PNG.',
-          )
-        }
-        if (file.size > MAX_FILE_BYTES) {
-          throw new ApiError(413, 'file_too_large', 'O ficheiro excede o limite de 10 MB.')
+        // Validação do lado do "servidor" (RF06): o browser também valida, mas não chega
+        const validation = await validateFile(file)
+        if (!validation.ok) {
+          throw new ApiError(validation.status, validation.code, validation.message)
         }
 
-        const timestamp = now().toISOString()
+        const createdAt = now()
+        const timestamp = createdAt.toISOString()
         const doc = {
           id: randomId('d'),
           ownerId: user.id,
-          file: { name: file.name, mimeType: file.type, sizeBytes: file.size },
-          status: 'needs_review',
-          extraction: emptyExtraction(),
+          file: { name: file.name, mimeType: validation.mimeType, sizeBytes: file.size },
+          status: 'processing',
+          extraction: null,
           type: null,
           issuer: null,
           date: null,
@@ -241,15 +257,23 @@ export function createMockApi({
           createdAt: timestamp,
           updatedAt: timestamp,
           confirmedAt: null,
+          _simulation: {
+            readyAt: new Date(createdAt.getTime() + processingMs).toISOString(),
+            ...simulateExtraction(file),
+          },
         }
         await files.set(doc.id, file)
-        saveDocuments([...documents(), doc])
-        return structuredClone(doc)
+        const stored = settle(doc, createdAt.getTime())
+        saveDocuments([...documents(), stored])
+        return toPublic(stored)
       },
 
       async update(id, patch = {}) {
         await network()
         const doc = ownDocument(id)
+        if (doc.status === 'processing') {
+          throw new ApiError(409, 'conflict', 'O documento ainda está a ser processado.')
+        }
         const changes = Object.fromEntries(
           Object.entries(patch).filter(([key]) => EDITABLE_FIELDS.includes(key)),
         )

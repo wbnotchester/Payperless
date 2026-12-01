@@ -11,8 +11,11 @@ function createTokenStore() {
   return { get: () => token, set: (t) => (token = t), clear: () => (token = null) }
 }
 
-function pdf(name = 'fatura.pdf', size = 1000) {
-  return new File([new Uint8Array(size)], name, { type: 'application/pdf' })
+// PDF mínimo válido: começa por %PDF (a API valida a assinatura, RF06)
+function pdf(name = 'documento.pdf', size = 1000) {
+  const bytes = new Uint8Array(size)
+  bytes.set([0x25, 0x50, 0x44, 0x46])
+  return new File([bytes], name, { type: 'application/pdf' })
 }
 
 async function expectApiError(promise, status, code) {
@@ -79,7 +82,11 @@ describe('documentos', () => {
     const doc = await api.documents.upload(pdf())
     expect(doc.ownerId).toBe(ANA.id)
     expect(doc.status).toBe('needs_review')
-    expect(doc.file).toEqual({ name: 'fatura.pdf', mimeType: 'application/pdf', sizeBytes: 1000 })
+    expect(doc.file).toEqual({
+      name: 'documento.pdf',
+      mimeType: 'application/pdf',
+      sizeBytes: 1000,
+    })
     expect(doc.extraction.issuer).toEqual({ value: null, status: 'not_identified' })
     expect(await api.documents.getFile(doc.id)).toBeInstanceOf(Blob)
   })
@@ -92,6 +99,12 @@ describe('documentos', () => {
       413,
       'file_too_large',
     )
+  })
+
+  it('valida a assinatura do ficheiro no servidor (RF06)', async () => {
+    const fake = new File(['MZ executável'], 'fatura.pdf', { type: 'application/pdf' })
+    await expectApiError(api.documents.upload(fake), 415, 'unsupported_media_type')
+    expect((await api.documents.list()).total).toBe(0)
   })
 
   it('corrige campos, marca manuallyCorrected e confirma', async () => {
@@ -194,6 +207,92 @@ describe('documentos', () => {
     const doc = await api.documents.upload(pdf())
     doc.issuer = 'alterado'
     expect((await api.documents.get(doc.id)).issuer).toBeNull()
+  })
+
+  it('não expõe os campos internos da simulação', async () => {
+    const doc = await api.documents.upload(pdf())
+    expect(doc).not.toHaveProperty('_simulation')
+    expect((await api.documents.list()).items[0]).not.toHaveProperty('_simulation')
+  })
+})
+
+describe('extração simulada (RF07–RF12)', () => {
+  let clock
+  beforeEach(async () => {
+    clock = Date.UTC(2026, 10, 20, 10, 0, 0)
+    api = createMockApi({
+      kv: createMemoryKv(),
+      files: createMemoryFileStore(),
+      tokens,
+      processingMs: 2000,
+      now: () => new Date(clock),
+    })
+    await api.auth.login(ANA.email, DEMO_PASSWORD)
+  })
+
+  it('fica "A processar" e passa a "Por rever" quando a extração termina', async () => {
+    const doc = await api.documents.upload(pdf('fatura-luz-2026-11.pdf'))
+    expect(doc.status).toBe('processing')
+    expect(doc.extraction).toBeNull()
+    await expectApiError(api.documents.update(doc.id, { issuer: 'x' }), 409, 'conflict')
+    await expectApiError(api.documents.confirm(doc.id), 400, 'validation_error')
+
+    clock += 2000
+    const ready = await api.documents.get(doc.id)
+    expect(ready.status).toBe('needs_review')
+    expect(ready.extraction.issuer).toEqual({
+      value: 'Luz Atlântica, S.A.',
+      status: 'extracted',
+      confidence: 0.95,
+    })
+    // os valores atuais vêm pré-preenchidos com a extração
+    expect(ready).toMatchObject({
+      type: 'invoice',
+      issuer: 'Luz Atlântica, S.A.',
+      date: '2026-11-05',
+      amountCents: 6842,
+      category: 'utilities',
+      manuallyCorrected: false,
+    })
+    expect(ready.extraction.text).toContain('Total a pagar')
+  })
+
+  it('assinala os campos que não foram identificados', async () => {
+    const doc = await api.documents.upload(pdf('fatura-ginasio-2026-12.pdf'))
+    clock += 2000
+    const ready = await api.documents.get(doc.id)
+    expect(ready.extraction.category).toEqual({ value: null, status: 'not_identified' })
+    expect(ready.category).toBeNull()
+    expect(ready.amountCents).toBe(3500)
+  })
+
+  it('marca como "Falhou" um documento ilegível, que não pode ser confirmado', async () => {
+    const jpeg = new File(
+      [new Uint8Array([0xff, 0xd8, 0xff, 0xe0])],
+      'digitalizacao-ilegivel.jpg',
+      {
+        type: 'image/jpeg',
+      },
+    )
+    const doc = await api.documents.upload(jpeg)
+    clock += 2000
+    const listed = (await api.documents.list()).items[0]
+    expect(listed.status).toBe('failed')
+    await expectApiError(api.documents.confirm(doc.id), 400, 'validation_error')
+  })
+
+  it('noutros ficheiros adivinha pelo nome e deixa a entidade por identificar', async () => {
+    const doc = await api.documents.upload(pdf('recibo-farmacia-2026-10-03-12,40.pdf'))
+    clock += 2000
+    const ready = await api.documents.get(doc.id)
+    expect(ready).toMatchObject({
+      type: 'receipt',
+      issuer: null,
+      date: '2026-10-03',
+      amountCents: 1240,
+      category: 'health',
+    })
+    expect(ready.extraction.issuer.status).toBe('not_identified')
   })
 })
 
