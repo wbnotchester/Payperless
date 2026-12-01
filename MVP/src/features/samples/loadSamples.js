@@ -1,3 +1,4 @@
+import { MAX_PAGE_SIZE } from '@/services/api/contract'
 import { SAMPLE_DOCUMENTS } from '@/services/api/mock/fixtures'
 
 // Carrega os documentos de exemplo (fictícios, em public/samples) pelo MESMO fluxo que um
@@ -6,6 +7,9 @@ import { SAMPLE_DOCUMENTS } from '@/services/api/mock/fixtures'
 //
 // Os exemplos marcados com `autoConfirm` são confirmados (como se já tivessem sido revistos);
 // os outros ficam "Por rever" ou "Falhou", para mostrar a revisão e os erros.
+//
+// Exemplos que já estão na conta (mesmo nome de ficheiro) são saltados: carregar duas vezes, ou
+// repetir depois de uma falha, não duplica documentos nem os totais do painel.
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -18,6 +22,16 @@ async function waitUntilProcessed(api, doc, { interval, timeout }) {
     current = await api.documents.get(current.id)
   }
   return current
+}
+
+/** Nomes dos ficheiros que a conta já tem (todas as páginas). */
+async function existingFileNames(api) {
+  const names = new Set()
+  for (let page = 1; ; page++) {
+    const result = await api.documents.list({ page, pageSize: MAX_PAGE_SIZE })
+    for (const doc of result.items) names.add(doc.file.name)
+    if (page * result.pageSize >= result.total) return names
+  }
 }
 
 /** Corre `worker` sobre `items` com no máximo `limit` em paralelo. */
@@ -43,7 +57,7 @@ async function pool(items, limit, worker) {
  * @param {number} [options.concurrency]
  * @param {number} [options.pollInterval]
  * @param {number} [options.timeout] por documento, em ms
- * @returns {Promise<{ total: number, confirmed: number, needsReview: number, failed: number }>}
+ * @returns {Promise<{ total: number, skipped: number, confirmed: number, needsReview: number, failed: number }>}
  */
 export async function loadSamples(
   api,
@@ -57,10 +71,37 @@ export async function loadSamples(
   } = {},
 ) {
   const total = SAMPLE_DOCUMENTS.length
+  const existing = await existingFileNames(api)
+  const pending = SAMPLE_DOCUMENTS.filter((sample) => !existing.has(sample.name))
   let done = 0
-  onProgress?.(0, total)
+  onProgress?.(0, pending.length)
 
-  const statuses = await pool(SAMPLE_DOCUMENTS, concurrency, async (sample) => {
+  const outcomes = await pool(pending, concurrency, async (sample) => {
+    try {
+      return { status: await loadOne(sample) }
+    } catch (error) {
+      return { error }
+    }
+  })
+
+  // Espera por todos antes de falhar, para não ficarem carregamentos a correr por trás
+  const failure = outcomes.find((outcome) => outcome.error)
+  if (failure) {
+    throw new Error(
+      `${failure.error.message} Os exemplos já carregados ficam; tente de novo para carregar os restantes.`,
+    )
+  }
+
+  const count = (status) => outcomes.filter((outcome) => outcome.status === status).length
+  return {
+    total,
+    skipped: total - pending.length,
+    confirmed: count('confirmed'),
+    needsReview: count('needs_review'),
+    failed: count('failed'),
+  }
+
+  async function loadOne(sample) {
     const response = await fetchImpl(`${baseUrl}${encodeURIComponent(sample.name)}`)
     if (!response.ok) throw new Error(`Não foi possível obter ${sample.name}.`)
     const blob = await response.blob()
@@ -71,15 +112,7 @@ export async function loadSamples(
     if (sample.autoConfirm && doc.status === 'needs_review') {
       doc = await api.documents.confirm(doc.id)
     }
-    onProgress?.(++done, total)
+    onProgress?.(++done, pending.length)
     return doc.status
-  })
-
-  const count = (status) => statuses.filter((s) => s === status).length
-  return {
-    total,
-    confirmed: count('confirmed'),
-    needsReview: count('needs_review'),
-    failed: count('failed'),
   }
 }

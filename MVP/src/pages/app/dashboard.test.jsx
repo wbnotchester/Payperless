@@ -137,6 +137,7 @@ describe('documentos de exemplo', () => {
     const expectedConfirmed = SAMPLE_DOCUMENTS.filter((s) => s.autoConfirm).length
     expect(result).toEqual({
       total: SAMPLE_DOCUMENTS.length,
+      skipped: 0,
       confirmed: expectedConfirmed,
       needsReview: 2,
       failed: 1,
@@ -146,6 +147,33 @@ describe('documentos de exemplo', () => {
     const december = await api.dashboard.summary({ month: '2026-12' })
     expect(december.totalCents).toBe(7105 + 65000) // luz + renda; o ginásio fica por rever
     expect(december.counts).toMatchObject({ needs_review: 2, failed: 1 })
+  })
+
+  it('carregar outra vez não duplica os exemplos nem os totais', async () => {
+    await loginAs(ANA)
+    await loadSamples(api, { fetchImpl: fakeFetch, pollInterval: 0 })
+    const again = await loadSamples(api, { fetchImpl: fakeFetch, pollInterval: 0 })
+
+    expect(again).toMatchObject({ skipped: SAMPLE_DOCUMENTS.length, confirmed: 0 })
+    expect((await api.documents.list({ pageSize: 50 })).total).toBe(SAMPLE_DOCUMENTS.length)
+    expect((await api.dashboard.summary({ month: '2026-12' })).totalCents).toBe(7105 + 65000)
+  })
+
+  it('depois de uma falha, repetir carrega só os que faltam', async () => {
+    await loginAs(ANA)
+    const missing = SAMPLE_DOCUMENTS[3].name
+    const flakyFetch = (url) =>
+      decodeURIComponent(url.split('/').pop()) === missing ? { ok: false } : fakeFetch(url)
+
+    await expect(loadSamples(api, { fetchImpl: flakyFetch, pollInterval: 0 })).rejects.toThrow(
+      /Os exemplos já carregados ficam/,
+    )
+    // Todos os outros terminaram antes de a falha ser devolvida
+    expect((await api.documents.list({ pageSize: 50 })).total).toBe(SAMPLE_DOCUMENTS.length - 1)
+
+    const retry = await loadSamples(api, { fetchImpl: fakeFetch, pollInterval: 0 })
+    expect(retry.skipped).toBe(SAMPLE_DOCUMENTS.length - 1)
+    expect((await api.documents.list({ pageSize: 50 })).total).toBe(SAMPLE_DOCUMENTS.length)
   })
 
   it('falha com uma mensagem clara se um ficheiro não existir', async () => {
