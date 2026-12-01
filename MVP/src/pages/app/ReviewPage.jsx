@@ -40,7 +40,8 @@ export function ReviewPage() {
     if (doc?.status !== 'processing') return
     const timer = setTimeout(reload, POLL_MS)
     return () => clearTimeout(timer)
-  }, [doc, reload])
+    // `error` está nas dependências para voltar a tentar quando um pedido do polling falha
+  }, [doc, error, reload])
 
   const editing = doc?.status === 'confirmed'
 
