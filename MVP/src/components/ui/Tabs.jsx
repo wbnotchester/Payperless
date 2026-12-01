@@ -51,6 +51,8 @@ export function Tabs({ items, value, onChange, label, className }) {
             )}
           >
             {item.label}
+            {/* espaço para o nome acessível ficar "Faturas (18)" e não "Faturas(18)" */}
+            {item.count != null && ' '}
             {item.count != null && (
               <span className={selected ? 'opacity-90' : 'text-on-surface-variant'}>
                 ({item.count})
