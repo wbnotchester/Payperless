@@ -53,7 +53,7 @@ describe('rotas protegidas (RF01)', () => {
 
   it.each([
     ['/app/documents', 'Documentos'],
-    ['/app/documents/doc-1', 'Detalhe do documento'],
+    ['/app/documents/doc-1', 'Documento'],
     ['/app/documents/doc-1/review', 'Rever e confirmar'],
     ['/app/upload', 'Carregar documento'],
   ])('%s mostra "%s"', async (path, title) => {

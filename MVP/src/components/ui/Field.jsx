@@ -25,7 +25,7 @@ export function Field({ label, hint, error, action, className, children }) {
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <div className="flex items-baseline justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <label htmlFor={id} className="text-[13px] font-semibold text-on-surface">
           {label}
         </label>
