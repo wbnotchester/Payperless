@@ -1,4 +1,3 @@
-import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -12,27 +11,17 @@ export default function About({ showHeading = true }) {
     <section className="section about" id="sobre-nos">
       <div className="container">
         {showHeading && (
-          <SectionHeading
-            label="Sobre Nós"
-            title="Tecnologia ao serviço da organização do dia a dia."
-            text="Somos uma empresa tecnológica focada em tornar a gestão documental acessível a todos — não apenas a grandes organizações."
-          />
+          <SectionHeading label="Sobre Nós" title="Tecnologia ao serviço da organização do dia a dia." text="Somos uma empresa tecnológica focada em tornar a gestão documental acessível a todos, a um custo acessível."/>
         )}
 
         <div className="about__statements">
           <article className="about__statement about__statement--mission">
             <h3 className="about__statement-label">Missão</h3>
-            <p className="about__statement-text">
-              Reduzir a dispersão de documentos físicos e digitais, ajudando pessoas, famílias e pequenas empresas a
-              organizar, encontrar e compreender a sua informação de forma simples e automática.
-            </p>
+            <p className="about__statement-text">Reduzir a dispersão de documentos físicos e digitais, ajudando pessoas, famílias e pequenas empresas a organizar, encontrar e compreender a sua informação de forma simples e automática.</p>
           </article>
           <article className="about__statement">
             <h3 className="about__statement-label">Visão</h3>
-            <p className="about__statement-text">
-              Um dia a dia sem papelada perdida, em que cada documento é encontrado em segundos e cada despesa é
-              compreendida sem esforço.
-            </p>
+            <p className="about__statement-text">Um dia a dia sem papelada perdida, em que cada documento é encontrado em segundos e cada despesa é compreendida sem esforço.</p>
           </article>
         </div>
 
@@ -50,10 +39,7 @@ export default function About({ showHeading = true }) {
         </ul>
 
         {showHeading && (
-          <Link to="/sobre-nos" className="text-link about__more">
-            Saber mais sobre nós
-            <ArrowRight size={16} />
-          </Link>
+          <Link to="/sobre-nos" className="text-link about__more">Saber mais sobre nós<ArrowRight size={16} /></Link>
         )}
       </div>
     </section>

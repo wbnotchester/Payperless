@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import SiteLayout from './shared/components/SiteLayout.jsx'
 import SectionHeading from './shared/components/SectionHeading.jsx'
 import PrivacyPage from './shared/sections/PrivacyPage.jsx'
+import CookiesPage from './shared/sections/CookiesPage.jsx'
 import Hero from './shared/sections/Hero.jsx'
 import Problem from './shared/sections/Problem.jsx'
 import About from './shared/sections/About.jsx'
@@ -115,6 +116,7 @@ function App() {
         <Route path="/noticias/:id" element={<ArticlePage />} />
         <Route path="/contactos" element={<ContactPage />} />
         <Route path="/privacidade" element={<PrivacyPage />} />
+        <Route path="/cookies" element={<CookiesPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

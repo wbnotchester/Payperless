@@ -2,12 +2,12 @@ export const PROBLEMS = [
   {
     icon: 'files',
     title: 'Documentos dispersos',
-    text: 'Faturas no email, recibos na carteira, contratos numa gaveta e comprovativos no telemóvel. Cada documento vive num sítio diferente.',
+    text: 'Faturas no email, recibos na carteira, contratos num dossiê e comprovativos no telemóvel. Cada documento vive num sítio diferente.',
   },
   {
     icon: 'search-x',
     title: 'Informação difícil de encontrar',
-    text: 'Quando é preciso aquela garantia ou aquele comprovativo, começa a procura por pastas, caixas de correio e fotografias antigas.',
+    text: 'Quando é preciso aquela garantia ou aquele comprovativo, começa a procura por pastas, emails e fotografias antigas.',
   },
   {
     icon: 'clock',
@@ -17,7 +17,7 @@ export const PROBLEMS = [
   {
     icon: 'wallet',
     title: 'Pouco controlo das despesas',
-    text: 'Sem uma visão consolidada, é difícil perceber para onde vai o dinheiro, comparar meses ou preparar a declaração de impostos.',
+    text: 'Sem uma visão consolidada, é difícil perceber para onde vai o dinheiro, comparar meses ou até preparar a declaração de impostos.',
   },
 ]
 
