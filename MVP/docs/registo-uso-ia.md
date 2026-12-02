@@ -2,11 +2,12 @@
 
 Ferramentas de IA usadas no desenvolvimento do MVP web, para transparência perante os docentes.
 
-| Data       | Ferramenta           | Para quê                                                                                                                                                        | Revisão humana                                            |
-| ---------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 19/11/2026 | Claude (Claude Code) | Leitura dos documentos do projeto e dos mockups; análise do âmbito do incremento ("30% do MVP"), design system e plano de commits (`analise/ANALISE_MVP_30.md`) | A validar pela equipa (decisões em aberto, §9 da análise) |
-| 20/11/2026 | Claude (Claude Code) | Blocos M0 e M1: fundação, tokens, primitivas, contrato da API, API simulada, login                                                                              | PR #1 e PR #2 revistos e integrados                       |
-| 01/12/2026 | Claude (Claude Code) | Blocos M2, M3 e M4: carregamento, extração simulada, revisão, arquivo, detalhe, painel, exemplos, testes e esta documentação                                    | A rever nos PR de cada bloco                              |
+| Data       | Ferramenta           | Para quê                                                                                                                                                                   | Revisão humana                                            |
+| ---------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 19/11/2026 | Claude (Claude Code) | Leitura dos documentos do projeto e dos mockups; análise do âmbito do incremento ("30% do MVP"), design system e plano de commits (`analise/ANALISE_MVP_30.md`)            | A validar pela equipa (decisões em aberto, §9 da análise) |
+| 20/11/2026 | Claude (Claude Code) | Blocos M0 e M1: fundação, tokens, primitivas, contrato da API, API simulada, login                                                                                         | PR #1 e PR #2 revistos e integrados                       |
+| 01/12/2026 | Claude (Claude Code) | Blocos M2, M3 e M4: carregamento, extração simulada, revisão, arquivo, detalhe, painel, exemplos, testes e esta documentação                                               | A rever nos PR de cada bloco                              |
+| 02/12/2026 | Gemini (Antigravity) | Revisão de código dos PR #5, #6 e #7; repetição dos testes automáticos e manuais M01–M08; parecer do contrato API e decisões D1–D14; workflow de deploy/RGPD e minuta Jira | A validar pela equipa antes de submissão final            |
 
 ## Como se identifica no código
 
