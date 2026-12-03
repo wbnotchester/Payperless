@@ -104,7 +104,9 @@ describe('rever, corrigir e confirmar (RF13, RF14)', () => {
       await screen.findByText('Documento confirmado. Já conta para o painel e para a pesquisa.'),
     ).toBeInTheDocument()
     expect(router.state.location.pathname).toBe(`/app/documents/${doc.id}`)
-    expect(screen.getByRole('heading', { level: 1, name: 'Ginásio Forma Viva' })).toBeVisible()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Ginásio Forma Viva' }),
+    ).toBeVisible()
     expect(screen.getByText('Corrigido manualmente')).toBeInTheDocument()
     expect(screen.getByText('32,50 €', { normalizer: (t) => t.replace(/\s/g, ' ') }))
 

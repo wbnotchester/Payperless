@@ -175,7 +175,7 @@ export const MAX_PAGE_SIZE = 50
  *
  * Códigos usados:
  *   400 validation_error · 401 invalid_credentials · 401 unauthorized · 404 not_found
- *   413 file_too_large · 415 unsupported_media_type · 503 network_error (inclui falhas simuladas)
+ *   409 conflict · 413 file_too_large · 415 unsupported_media_type · 503 network_error
  */
 export class ApiError extends Error {
   /**
