@@ -9,8 +9,10 @@ import { tokenStore } from '../tokenStore'
  * @returns {import('../contract').PayperlessApi}
  */
 export function createHttpApi({ baseUrl = '/api', fetchImpl = (...args) => fetch(...args) } = {}) {
+  const cleanBase = baseUrl.replace(/\/+$/, '')
+
   async function request(method, path, { body, query, raw = false } = {}) {
-    const url = new URL(`${baseUrl}${path}`, window.location.origin)
+    const url = new URL(`${cleanBase}${path}`, window.location.origin)
     if (query) {
       for (const [key, value] of Object.entries(query)) {
         if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, value)

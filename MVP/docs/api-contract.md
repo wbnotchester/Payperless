@@ -122,17 +122,17 @@ confirmado: o utilizador carrega outro ficheiro.
 
 **Filtros de `GET /api/documents`** (query string, todos opcionais):
 
-| Parâmetro  | Exemplo      | Nota                                   |
-| ---------- | ------------ | -------------------------------------- |
-| `q`        | `edp`        | Pesquisa em entidade, tipo e categoria |
-| `type`     | `invoice`    |                                        |
-| `category` | `utilities`  |                                        |
-| `issuer`   | `EDP`        | Contém (sem distinguir maiúsculas)     |
-| `from`     | `2026-11-01` | Data do documento ≥ (inclusive)        |
-| `to`       | `2026-11-30` | Data do documento ≤ (inclusive)        |
-| `status`   | `confirmed`  |                                        |
-| `page`     | `1`          | Começa em 1                            |
-| `pageSize` | `10`         | Máximo 50                              |
+| Parâmetro  | Exemplo      | Nota                                                                              |
+| ---------- | ------------ | --------------------------------------------------------------------------------- |
+| `q`        | `edp`        | Pesquisa sem acentos em entidade, nome do ficheiro e rótulos PT de tipo/categoria |
+| `type`     | `invoice`    |                                                                                   |
+| `category` | `utilities`  |                                                                                   |
+| `issuer`   | `EDP`        | Contém (sem distinguir maiúsculas)                                                |
+| `from`     | `2026-11-01` | Data do documento ≥ (inclusive)                                                   |
+| `to`       | `2026-11-30` | Data do documento ≤ (inclusive)                                                   |
+| `status`   | `confirmed`  |                                                                                   |
+| `page`     | `1`          | Começa em 1                                                                       |
+| `pageSize` | `10`         | Máximo 50                                                                         |
 
 Resposta: `{ "items": PaperDocument[], "total": 42, "page": 1, "pageSize": 10 }`, ordenada por
 `createdAt` descendente.
@@ -180,3 +180,12 @@ sem `amountCents` não entram nos totais e são contados em `incomplete`.
 4. Limite de 10 MB e formatos (o mockup fala em 25 MB e TIFF; T2_3 diz 10 MB).
 5. Um documento confirmado com `type: contract` deve contar nas despesas do painel? Hoje conta tudo
    o que tem valor (ver `docs/decisoes.md`).
+
+### Parecer técnico da revisão (02/12/2026)
+
+1. **Token (`POST /api/auth/login`):** recomenda-se **token opaco aleatório (256 bits)** guardado como hash `SHA-256` numa tabela `sessions (token_hash, user_id, expires_at, revoked_at)` em MySQL. Cumpre de forma imediata o requisito `T03` (_terminar sessão invalida logo o token com `401`_), serve igualmente web e React Native, e dispensa listas negras de JWT.
+2. **Extração assíncrona vs. síncrona:** manter **`201 Created` em `processing` + polling de `GET /api/documents/:id`**. As chamadas de OCR/LLM na Mistral podem levar 2–10 s em PDFs multi-página, o que arriscaria _timeouts_ num `POST` bloqueante; além disso, como a UI também aceita `needs_review` imediato, o backend mantém total flexibilidade.
+3. **Taxonomias no adaptador Mistral (`RF20`):** usar _Structured Outputs_ (`response_format` com JSON Schema estrito) restringindo `type` aos 5 enums e `category` aos 9 enums (ou `null` quando incerto). Qualquer valor fora do enum devolvido pelo modelo deve ser normalizado pelo adaptador para `null` (`status: "not_identified"`).
+4. **Limite e formatos (`10 MB`, `PDF`/`JPEG`/`PNG` sem `TIFF`):** manter **10 MB** (alinhado com `T2_3`) e excluir `TIFF`, pois os browsers não renderizam `TIFF` nativamente em `<img>`/`<iframe>` no componente `FilePreview`.
+5. **Contratos no painel:** manter `amountCents: null` por omissão na extração de contratos (`D5`) e, no cálculo SQL/JS do painel, filtrar adicionalmente `type <> 'contract'` para evitar que um contrato editado manualmente infle os gastos mensais.
+6. **Nota de otimização futura (`GET /api/documents`):** atualmente o `DocumentsPage` faz 6 pedidos `pageSize=1` para obter os totais por tab de tipo; no backend Node.js vale incluir opcionalmente `countsByType` na resposta da listagem para reduzir a 1 _query_ por filtro.

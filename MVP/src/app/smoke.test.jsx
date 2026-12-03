@@ -47,7 +47,9 @@ describe('percurso completo (smoke)', () => {
     await user.selectOptions(category, 'leisure')
     await user.click(screen.getByRole('button', { name: 'Confirmar documento' }))
     expect(await screen.findByText(/Documento confirmado/)).toBeVisible()
-    expect(screen.getByRole('heading', { level: 1, name: 'Ginásio Forma Viva' })).toBeVisible()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Ginásio Forma Viva' }),
+    ).toBeVisible()
 
     // 4. Arquivo: o documento aparece, confirmado
     await user.click(screen.getAllByRole('link', { name: 'Documentos' })[0])
