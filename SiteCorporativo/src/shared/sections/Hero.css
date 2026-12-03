@@ -28,10 +28,15 @@
 }
 
 .hero__actions {
-  margin-top: 36px;
+  margin-top: 20px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero__product-access {
+  margin-top: 32px;
 }
 
 .hero__audience {

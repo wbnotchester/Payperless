@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 import Logo from './Logo.jsx'
-import Button from './Button.jsx'
+import ProductAccess from './ProductAccess.jsx'
 import { NAV_LINKS } from '../data/site.js'
 import './Header.css'
 
@@ -29,7 +29,7 @@ export default function Header() {
         </nav>
 
         <div className="header__actions">
-          <Button to="/solucao" size="sm" className="header__cta"> Conheça a solução </Button>
+          <ProductAccess compact className="header__product-access" />
           <button type="button" className="header__toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} onClick={() => setOpen((v) => !v)} >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -43,7 +43,7 @@ export default function Header() {
               {link.label}
             </NavLink>
           ))}
-          <Button to="/solucao" className="header__mobile-cta"> Conheça a solução </Button>
+          <ProductAccess compact className="header__mobile-product-access" />
         </nav>
       </div>
     </header>

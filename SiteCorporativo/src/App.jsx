@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import SiteLayout from './shared/components/SiteLayout.jsx'
 import SectionHeading from './shared/components/SectionHeading.jsx'
@@ -12,9 +12,9 @@ import Steps from './shared/sections/Steps.jsx'
 import Audience from './shared/sections/Audience.jsx'
 import Testimonials from './shared/sections/Testimonials.jsx'
 import NewsGrid from './shared/sections/NewsGrid.jsx'
+import NewsArticlePage from './shared/sections/NewsArticlePage.jsx'
 import CtaBanner from './shared/sections/CtaBanner.jsx'
 import ContactSection from './shared/sections/ContactSection.jsx'
-import { NEWS } from './shared/data/content.js'
 import './App.css'
 
 function HomePage() {
@@ -76,26 +76,6 @@ function NewsPage() {
   )
 }
 
-function ArticlePage() {
-  const { id } = useParams()
-  const article = NEWS.find((item) => item.id === id)
-
-  if (!article) return <Navigate to="/noticias" replace />
-
-  return (
-    <SiteLayout path={`/noticias/${id}`}>
-      <article className="section section--white">
-        <div className="container" style={{ maxWidth: '800px' }}>
-          <SectionHeading label={article.category} title={article.title} text={article.excerpt} />
-          {article.image && (
-            <img src={article.image} alt="" style={{ width: '100%', borderRadius: 'var(--radius-lg)', marginTop: '32px' }}/>
-          )}
-        </div>
-      </article>
-    </SiteLayout>
-  )
-}
-
 function ContactPage() {
   return (
     <SiteLayout path="/contactos">
@@ -113,7 +93,7 @@ function App() {
         <Route path="/solucao" element={<SolutionPage />} />
         <Route path="/como-funciona" element={<HowItWorksPage />} />
         <Route path="/noticias" element={<NewsPage />} />
-        <Route path="/noticias/:id" element={<ArticlePage />} />
+        <Route path="/noticias/:id" element={<NewsArticlePage />} />
         <Route path="/contactos" element={<ContactPage />} />
         <Route path="/privacidade" element={<PrivacyPage />} />
         <Route path="/cookies" element={<CookiesPage />} />

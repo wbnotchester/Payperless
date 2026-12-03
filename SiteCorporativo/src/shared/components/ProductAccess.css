@@ -1,0 +1,122 @@
+.product-access {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-access__button {
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+
+.product-access__button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-access__button:active {
+  transform: scale(0.97);
+}
+
+.product-access__badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.product-access__notice {
+  flex-basis: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  animation: product-access-appear 180ms var(--ease-out);
+}
+
+.product-access--compact {
+  gap: 8px;
+}
+
+.product-access--compact .product-access__button {
+  gap: 6px;
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
+.product-access--compact .product-access__badge {
+  padding: 1px 5px;
+}
+
+.product-access--compact .product-access__notice {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: min(340px, calc(100vw - 32px));
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 639px) {
+  .product-access__button--mobile {
+    order: -1;
+    flex: 1 1 100%;
+  }
+
+  .product-access__button--mobile.btn--secondary,
+  .product-access__button--mobile.btn--secondary:hover {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  .product-access__button--mobile .product-access__badge {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  .product-access__button--web {
+    order: 1;
+    height: auto;
+    padding: 4px 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--brand);
+    font-size: 0.875rem;
+  }
+
+  .product-access--compact .product-access__button--web {
+    padding: 4px 0;
+  }
+
+  .product-access__button--web:hover {
+    background: transparent;
+    color: var(--brand-deep);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@keyframes product-access-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-access__button:hover,
+  .product-access__button:active {
+    transform: none;
+  }
+}

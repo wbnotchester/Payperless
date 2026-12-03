@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import { CircleCheck, Clock, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -13,24 +14,54 @@ export default function ContactSection({ initialState = 'default', headingAs = '
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState(initialState === 'error' ? demoErrors() : {})
   const [status, setStatus] = useState(initialState === 'sent' ? 'sent' : 'idle')
+  const [submitError, setSubmitError] = useState('')
 
   function update(field, value) {
     setValues((v) => ({ ...v, [field]: value }))
     if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }))
+    if (submitError) setSubmitError('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const found = validate(values)
     setErrors(found)
     if (Object.keys(found).length > 0) return
+
+    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } = import.meta.env
+    if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+      setSubmitError('O formulário de contacto não está configurado. Contacte-nos diretamente por email.')
+      setStatus('error')
+      return
+    }
+
     setStatus('sending')
-    setTimeout(() => setStatus('sent'), 700)
+    setSubmitError('')
+    try {
+      await emailjs.send(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: values.name.trim(),
+          reply_to: values.email.trim(),
+          profile: values.profile,
+          subject: values.subject.trim() || 'Novo contacto do site',
+          message: values.message.trim(),
+        },
+        { publicKey: VITE_EMAILJS_PUBLIC_KEY },
+      )
+      setStatus('sent')
+    } catch (error) {
+      console.error('Falha ao enviar mensagem através do EmailJS:', error)
+      setSubmitError('Não foi possível enviar a mensagem. Tente novamente mais tarde.')
+      setStatus('error')
+    }
   }
 
   function reset() {
     setValues(EMPTY)
     setErrors({})
+    setSubmitError('')
     setStatus('idle')
   }
 
@@ -93,6 +124,11 @@ export default function ContactSection({ initialState = 'default', headingAs = '
             </div>
           ) : (
             <form className="contact__form" onSubmit={handleSubmit} noValidate>
+              {submitError && (
+                <p className="contact__error" role="alert">
+                  {submitError}
+                </p>
+              )}
               <div className="contact__row">
                 <Field label="Nome" error={errors.name} htmlFor="c-name">
                   <input

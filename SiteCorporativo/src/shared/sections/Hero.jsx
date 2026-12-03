@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
-import Button from '../components/Button.jsx'
+import ProductAccess from '../components/ProductAccess.jsx'
 import HeroVisual from './HeroVisual.jsx'
 import './Hero.css'
 
@@ -15,9 +16,14 @@ export default function Hero() {
           <p className="hero__lead">
             Uma plataforma que usa Inteligência Artificial para reconhecer, classificar e extrair a informação de faturas, recibos, contratos e comprovativos, para que encontre tudo pelo conteúdo e acompanhe as suas despesas sem esforço.
           </p>
+          <ProductAccess className="hero__product-access" />
           <div className="hero__actions">
-            <Button to="/solucao" size="lg">Descobrir a solução<ArrowRight size={18} /></Button>
-            <Button to="/como-funciona" variant="secondary" size="lg">Como funciona</Button>
+            <Link to="/solucao" className="text-link">
+              Descobrir a solução <ArrowRight size={16} />
+            </Link>
+            <Link to="/como-funciona" className="text-link">
+              Como funciona <ArrowRight size={16} />
+            </Link>
           </div>
           <p className="hero__audience">Pensada para a sua família, ou a sua pequena empresa.</p>
         </div>
