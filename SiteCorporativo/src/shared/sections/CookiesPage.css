@@ -4,8 +4,8 @@
   padding: 72px 0 64px;
   color: #fff;
   background:
-    radial-gradient(ellipse at 86% 16%, rgba(1, 152, 249, 0.3), transparent 34%),
-    linear-gradient(125deg, #092952 0%, #06469b 58%, #0054c5 100%);
+    radial-gradient(ellipse at 86% 16%, rgba(0, 123, 185, 0.3), transparent 34%),
+    linear-gradient(125deg, #0b1c30 0%, #004a71 58%, #006194 100%);
 }
 
 .cookies-hero::after {
@@ -32,7 +32,7 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 20px;
-  color: #c4e3ff;
+  color: #93ccff;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -68,9 +68,9 @@
   gap: 14px;
   margin-bottom: 24px;
   padding: 20px 24px;
-  border: 1px solid #c8dcf8;
+  border: 1px solid #bfc7d2;
   border-radius: var(--radius);
-  background: #edf5ff;
+  background: #eff4ff;
 }
 
 .cookies-notice svg {
@@ -133,7 +133,7 @@
   color: var(--brand);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(0, 84, 197, 0.3);
+  text-decoration-color: rgba(0, 97, 148, 0.3);
   text-underline-offset: 3px;
 }
 

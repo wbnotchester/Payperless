@@ -6,29 +6,29 @@
 /* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
 
 /* ------------------------------------------------------------------
-   Tema global — paleta do logótipo
+   Tema global — paleta do MVP
    ------------------------------------------------------------------ */
 :root {
-  --ink: #111c29;
-  --ink-soft: #3b4757;
+  --ink: #0b1c30;
+  --ink-soft: #3f4850;
   --ink-muted: #5b6778;
-  --bg: #f4f6fb;
+  --bg: #f8f9ff;
   --surface: #ffffff;
-  --brand: #0054c5;
-  --brand-hover: #0149ab;
-  --brand-deep: #003b93;
-  --accent-1: #006fda;
-  --accent-2: #0080e8;
-  --accent-3: #0198f9;
-  --line: #c2cde3;
-  --line-soft: #dde4f1;
-  --brand-tint: #e6eefa;
+  --brand: #006194;
+  --brand-hover: #004a71;
+  --brand-deep: #003b59;
+  --accent-1: #006194;
+  --accent-2: #007bb9;
+  --accent-3: #93ccff;
+  --line: #bfc7d2;
+  --line-soft: #e5eeff;
+  --brand-tint: #eff4ff;
 
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 20px;
-  --shadow-sm: 0 1px 2px rgba(17, 28, 41, 0.06);
-  --shadow: 0 12px 32px -12px rgba(17, 28, 41, 0.18);
+  --shadow-sm: 0 1px 2px rgba(11, 28, 48, 0.06);
+  --shadow: 0 12px 32px -12px rgba(11, 28, 48, 0.18);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --container: 1200px;
 }
@@ -86,7 +86,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-3);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: 4px;
 }

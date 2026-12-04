@@ -1,7 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import SiteLayout from './shared/components/SiteLayout.jsx'
-import SectionHeading from './shared/components/SectionHeading.jsx'
 import PrivacyPage from './shared/sections/PrivacyPage.jsx'
 import CookiesPage from './shared/sections/CookiesPage.jsx'
 import Hero from './shared/sections/Hero.jsx'
@@ -9,6 +8,7 @@ import Problem from './shared/sections/Problem.jsx'
 import About from './shared/sections/About.jsx'
 import Features from './shared/sections/Features.jsx'
 import Steps from './shared/sections/Steps.jsx'
+import Faq from './shared/sections/Faq.jsx'
 import Audience from './shared/sections/Audience.jsx'
 import Testimonials from './shared/sections/Testimonials.jsx'
 import NewsGrid from './shared/sections/NewsGrid.jsx'
@@ -58,11 +58,7 @@ function HowItWorksPage() {
   return (
     <SiteLayout path="/como-funciona">
       <Steps />
-      <section className="section section--white" id="faq">
-        <div className="container">
-          <SectionHeading label="Duvidas frequentes" title="Perguntas frequentes" />
-        </div>
-      </section>
+      <Faq />
       <CtaBanner />
     </SiteLayout>
   )

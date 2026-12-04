@@ -1,6 +1,6 @@
 .footer {
   background: var(--ink);
-  color: #b7c3d6;
+  color: #bfc7d2;
   padding: 64px 0 32px;
 }
 
@@ -30,8 +30,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(194, 205, 227, 0.2);
-  color: #d5deeb;
+  border: 1px solid rgba(191, 199, 210, 0.2);
+  color: #d3e4fe;
   transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
@@ -82,7 +82,7 @@
 .footer__bottom {
   margin-top: 56px;
   padding-top: 24px;
-  border-top: 1px solid rgba(194, 205, 227, 0.16);
+  border-top: 1px solid rgba(191, 199, 210, 0.16);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
